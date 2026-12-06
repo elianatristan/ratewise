@@ -21,10 +21,6 @@ A simple currency converter that shows live exchange rates and a 30-day history 
 - `app.js` handles the form and shows the converted amount
 - `chart.js` draws the 30-day rate chart
 
-## Run It Yourself
-1. Download or clone this repo
-2. Open `index.html` in your browser
-
 ## About Me
 Made by **Eliana Tristan**, software development graduate.
 [LinkedIn](https://www.linkedin.com/in/eliana-tristan-537716339/)
