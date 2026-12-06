@@ -1,0 +1,229 @@
+/* ===== COLOR VARIABLES (change these to restyle the whole site) ===== */
+:root {
+    --blue: #2563eb;
+    --dark: #0f172a;
+    --light: #f1f5f9;
+    --gray: #64748b;
+    --green: #16a34a;
+    --red: #dc2626;
+}
+
+/* Makes width math easier: padding is included in the size */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* nav links glide instead of jumping */
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+/* ===== HEADER (mobile first: stacked) ===== */
+.site-header {
+    background: var(--dark);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: sticky; /* header stays at the top while scrolling */
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.nav-list a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+    text-decoration: underline;
+}
+
+/* ===== MAIN LAYOUT (CSS Grid) ===== */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 130px; /* so the sticky header doesn't cover section titles */
+}
+
+/* ===== FORM ===== */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.currency-row {
+    display: flex;
+    flex-direction: column; /* stacked on phones */
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.currency-pick {
+    flex: 1;
+}
+
+.select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.flag {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.swap-btn {
+    align-self: center;
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--light);
+    cursor: pointer;
+    transition: transform 0.3s; /* animation when hovered */
+}
+
+.swap-btn:hover {
+    transform: rotate(180deg);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.btn-light {
+    background: var(--light);
+    color: var(--dark);
+}
+
+.btn-light:hover {
+    background: #e2e8f0;
+}
+
+/* ===== MESSAGES + RESULT ===== */
+.message.error   { color: var(--red); }
+.message.success { color: var(--green); }
+.message.loading { color: var(--gray); }
+
+.result {
+    text-align: center;
+}
+
+.result-amount {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: var(--blue);
+    margin: 0;
+}
+
+.result-rate {
+    color: var(--gray);
+}
+
+/* ===== CHART + HISTORY ===== */
+canvas {
+    width: 100%;  /* chart shrinks to fit the screen */
+    height: auto;
+}
+
+.history-list {
+    padding-left: 1.25rem;
+}
+
+.site-footer {
+    text-align: center;
+    color: var(--gray);
+    padding: 1rem;
+}
+
+/* ===== TABLET (600px and wider) ===== */
+@media (min-width: 600px) {
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+    }
+
+    .card {
+        scroll-margin-top: 80px;
+    }
+
+    .currency-row {
+        flex-direction: row; /* side by side */
+        align-items: flex-end;
+    }
+}
+
+/* ===== DESKTOP (900px and wider) ===== */
+@media (min-width: 900px) {
+    main {
+        grid-template-columns: 1fr 1fr; /* two columns */
+    }
+
+    /* converter and chart take the full width; history + about sit side by side */
+    #converter,
+    #trends {
+        grid-column: 1 / -1;
+    }
+}

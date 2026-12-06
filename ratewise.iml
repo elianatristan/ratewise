@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- This line makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RateWise – Currency Converter</title>
+  <!-- Link to our CSS file (no inline styles allowed!) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER + NAVIGATION ===== -->
+  <header class="site-header">
+    <a href="#converter" class="logo">RateWise</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#converter">Convert</a></li>
+        <li><a href="#trends">Trends</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== SECTION 1: CONVERTER ===== -->
+    <section id="converter"
